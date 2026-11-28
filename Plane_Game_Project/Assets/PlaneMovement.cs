@@ -1,10 +1,11 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 public class PlaneMovement : MonoBehaviour
 {
+    [NonSerialized]public float throttle; // NonSerialized hides this field in the inspector.
     public float throttleIncrement = 0.1f;
     public float maxThrust = 200f;
     public float responsiveness = 10f;
-    private float throttle;
     private float roll;
     private float pitch;
     private float yaw;

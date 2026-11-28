@@ -2,17 +2,10 @@ using UnityEngine;
 
 public class Checkpoint : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-
+    public GameObject DestroyedPrefab;
     void OnTriggerEnter(Collider other)
     {
         Destroy(GetComponent<MeshRenderer>());
-        
 
         Rigidbody[] rbs = Instantiate(DestroyedPrefab, transform.position, transform.rotation * Quaternion.Euler(-90, 0,0))
         .GetComponentsInChildren<Rigidbody>();
@@ -27,6 +20,5 @@ public class Checkpoint : MonoBehaviour
 
         Destroy(gameObject);
     }
-
-    public GameObject DestroyedPrefab;
+   
 }
