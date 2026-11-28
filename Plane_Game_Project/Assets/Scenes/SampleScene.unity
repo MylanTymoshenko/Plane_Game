@@ -481,19 +481,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e83963b42ca9834086b91181264de97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
-  target: {fileID: 1198649393}
   targetRb: {fileID: 1198649395}
   offset: {x: 0, y: 1, z: 0}
   positionSmoothTime: 0.2
-  rotationSmoothSpeed: 25
   lookAheadDistance: 2
-  lookHeight: 1
-  minDistance: 3
-  maxDistance: 3
-  speedForMaxDistance: 222
-  distanceSmoothSpeed: 2
-  rotationInertia: 0.15
-  bankCameraEffect: 0.15
+  rotationSmoothSpeed: 5
 --- !u!1001 &382194714
 PrefabInstance:
   m_ObjectHideFlags: 0
