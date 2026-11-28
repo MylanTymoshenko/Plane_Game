@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 public class PlaneMovement : MonoBehaviour
 {
     public float throttleIncrement = 0.1f;
@@ -41,6 +41,6 @@ public class PlaneMovement : MonoBehaviour
         rb.AddForce(transform.forward * maxThrust * throttle);
         rb.AddTorque(transform.up * yaw * responseModifier);
         rb.AddTorque(transform.right * pitch * responseModifier);
-        rb.AddTorque(-transform.forward * roll * responseModifier / 100);
+        rb.AddTorque(-transform.forward * roll * responseModifier / 2f);
     }
 }
