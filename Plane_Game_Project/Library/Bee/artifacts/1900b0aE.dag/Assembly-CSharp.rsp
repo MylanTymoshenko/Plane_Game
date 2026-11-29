@@ -451,6 +451,7 @@
 -analyzer:"C:/Program Files/Unity/Hub/Editor/6000.4.12f1/Editor/Data/Tools/BuildPipeline/Unity.SourceGenerators/Unity.UIToolkit.SourceGenerator.dll"
 "Assets/CameraFollow.cs"
 "Assets/Checkpoint.cs"
+"Assets/CheckpointsManager.cs"
 "Assets/ControlsUITips.cs"
 "Assets/PlaneMovement.cs"
 "Assets/QueueExample.cs"

@@ -9,9 +9,14 @@ public class ControlsUITips : MonoBehaviour
     public TextMeshProUGUI ThrottleText;
     private PlaneMovement plane;
 
+    [Space(20)] // adds space between fields in the inspector
+
+    public TextMeshProUGUI HUDText;
+    private Rigidbody planeRb;
     private void Awake()
-    {
+    {   
         plane = FindObjectOfType<PlaneMovement>();
+        planeRb = plane.GetComponent<Rigidbody>();
     } 
     void UpdateThrottleSlider()
     {
@@ -20,6 +25,7 @@ public class ControlsUITips : MonoBehaviour
     }
     void Update()
     {
+        UpdateHUD();
         UpdateThrottleSlider();
 
         TipsUI[0].SetActive(Input.GetKey(KeyCode.S));
@@ -30,5 +36,14 @@ public class ControlsUITips : MonoBehaviour
         TipsUI[5].SetActive(Input.GetKey(KeyCode.D));
     }
 
-    
+    void UpdateHUD()
+    {
+        float speedKmh = planeRb.linearVelocity.magnitude * 3.6f;
+
+        int minutes = Mathf.FloorToInt(Time.time / 60f);
+        int seconds = Mathf.FloorToInt(Time.time % 60f);
+
+        HUDText.text = "Speed: " + (int)speedKmh + " km/h\n" + "Time: " + minutes.ToString("00") + ":" + seconds.ToString("00");
+    }
+
 }

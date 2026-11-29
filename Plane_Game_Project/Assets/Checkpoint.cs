@@ -5,8 +5,6 @@ public class Checkpoint : MonoBehaviour
     public GameObject DestroyedPrefab;
     void OnTriggerEnter(Collider other)
     {
-        Destroy(GetComponent<MeshRenderer>());
-
         Rigidbody[] rbs = Instantiate(DestroyedPrefab, transform.position, transform.rotation * Quaternion.Euler(-90, 0,0))
         .GetComponentsInChildren<Rigidbody>();
 
@@ -17,7 +15,7 @@ public class Checkpoint : MonoBehaviour
             rb.AddTorque(randomTorque);
 
         }
-
+        FindObjectOfType<CheckpointsManager>().UnlockNextCheckpoint();
         Destroy(gameObject);
     }
    

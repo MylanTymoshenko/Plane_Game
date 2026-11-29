@@ -1,52 +1,32 @@
 using UnityEngine;
-
 public class CameraFollow : MonoBehaviour
 {
-    [SerializeField] private Rigidbody targetRb;
-    [SerializeField] private Vector3 offset = new Vector3(0f, 1f, 0f);
-    [SerializeField] private float positionSmoothTime = 0.2f;
-    [SerializeField] private float lookAheadDistance = 2f;
-    [SerializeField] private float rotationSmoothSpeed = 25f;
-
+    public Rigidbody TargetRb;
+    public Vector3 Offset = new Vector3(0f, 1f, 0f);
+    public float PositionSmoothTime = 0.2f;
+    public float RotationSmoothSpeed = 25f;
     private Vector3 positionVelocity;
-    private float currentDistance = 3;
 
     private void LateUpdate()
     {
-
-        Vector3 desiredPosition =
-            targetRb.position +
-            targetRb.transform.right * offset.x +
-            targetRb.transform.up * offset.y -
-            targetRb.transform.forward * currentDistance;
+        Vector3 wantedPosition = TargetRb.position + TargetRb.transform.right * Offset.x + TargetRb.transform.up * Offset.y - TargetRb.transform.forward * 3;//distance
 
         transform.position = Vector3.SmoothDamp(
-            transform.position,
-            desiredPosition,
-            ref positionVelocity,
-            positionSmoothTime
+            transform.position, wantedPosition,
+            ref positionVelocity, PositionSmoothTime
         );
 
-        Vector3 lookDirection = targetRb.linearVelocity.sqrMagnitude > 4f
-            ? targetRb.linearVelocity.normalized
-            : targetRb.transform.forward;
-
-        Vector3 lookPoint =
-            targetRb.position +
-            lookDirection * lookAheadDistance +
-            targetRb.transform.up * offset.y;
-
+        Vector3 lookDirection = TargetRb.linearVelocity.sqrMagnitude > 4f? TargetRb.linearVelocity.normalized: TargetRb.transform.forward;
+        Vector3 lookPoint = TargetRb.position + lookDirection + TargetRb.transform.up * Offset.y;
         Vector3 direction = lookPoint - transform.position;
 
         if (direction.sqrMagnitude > 0.001f)
         {
-            Quaternion desiredRotation =
-                Quaternion.LookRotation(direction, targetRb.transform.up);
+            Quaternion wantedRotation = Quaternion.LookRotation(direction, TargetRb.transform.up);
 
             transform.rotation = Quaternion.Slerp(
-                transform.rotation,
-                desiredRotation,
-                rotationSmoothSpeed * Time.deltaTime
+                transform.rotation, wantedRotation,
+                RotationSmoothSpeed * Time.deltaTime
             );
         }
     }
