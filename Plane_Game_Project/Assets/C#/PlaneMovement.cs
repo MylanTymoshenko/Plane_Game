@@ -4,7 +4,7 @@ public class PlaneMovement : MonoBehaviour
 {
     public AudioSource AudioScr;
     [NonSerialized]public float throttle; // NonSerialized hides this field in the inspector.
-    public float throttleIncrement = 0.1f;
+    public float throttleIncrement = 1f;
     public float maxThrust = 200f;
     public float responsiveness = 10f;
     private float roll;
@@ -29,11 +29,6 @@ public class PlaneMovement : MonoBehaviour
         pitch = Input.GetAxis("Pitch");
         yaw = Input.GetAxis("Yaw");
 
-        if (Input.GetKey(KeyCode.Space)) throttle += throttleIncrement;
-        else if (Input.GetKey(KeyCode.LeftControl)) throttle -= throttleIncrement;
-        
-        throttle = Mathf.Clamp(throttle, 0f, 100f);
-
         AudioScr.volume = throttle / 100;
     }
     private void Update()
@@ -42,6 +37,11 @@ public class PlaneMovement : MonoBehaviour
     }
     private void FixedUpdate()
     {
+        if (Input.GetKey(KeyCode.Space)) throttle += throttleIncrement;
+        else if (Input.GetKey(KeyCode.LeftControl)) throttle -= throttleIncrement;
+
+        throttle = Mathf.Clamp(throttle, 0f, 100f);
+
         rb.AddForce(transform.forward * maxThrust * throttle);
         rb.AddTorque(transform.up * yaw * responseModifier);
         rb.AddTorque(transform.right * pitch * responseModifier);

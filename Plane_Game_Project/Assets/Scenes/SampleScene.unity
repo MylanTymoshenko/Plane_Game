@@ -4874,7 +4874,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaneMovement
   AudioScr: {fileID: 402122865}
-  throttleIncrement: 0.05
+  throttleIncrement: 0.02
   maxThrust: 500
   responsiveness: 10
 --- !u!54 &1198649395
