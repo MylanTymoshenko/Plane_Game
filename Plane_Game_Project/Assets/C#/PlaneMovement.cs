@@ -2,6 +2,7 @@
 using UnityEngine;
 public class PlaneMovement : MonoBehaviour
 {
+    public AudioSource AudioScr;
     [NonSerialized]public float throttle; // NonSerialized hides this field in the inspector.
     public float throttleIncrement = 0.1f;
     public float maxThrust = 200f;
@@ -32,6 +33,8 @@ public class PlaneMovement : MonoBehaviour
         else if (Input.GetKey(KeyCode.LeftControl)) throttle -= throttleIncrement;
         
         throttle = Mathf.Clamp(throttle, 0f, 100f);
+
+        AudioScr.volume = throttle / 100;
     }
     private void Update()
     {
