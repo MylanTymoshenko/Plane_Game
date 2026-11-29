@@ -12204,9 +12204,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.00035689352
-  m_Height: 0.026797237
+  m_Height: 0.015498849
   m_Direction: 0
-  m_Center: {x: -0.0035, y: 0, z: 0.001}
+  m_Center: {x: -0.0091492655, y: -6.5854366e-10, z: 0.001}
 --- !u!4 &7618637190359212835
 Transform:
   m_ObjectHideFlags: 0
