@@ -7,6 +7,8 @@ using UnityEngine.SceneManagement;
 
 public class CheckpointsManager : MonoBehaviour
 {
+  
+
     public List<Checkpoint> Checkpoints;
     public TextMeshProUGUI CheckpointsText;
 
@@ -51,23 +53,28 @@ public class CheckpointsManager : MonoBehaviour
             WonVoid();
         }
     }
+    [NonSerialized] public float Timer;
 
+    private void Update()
+    {
+        Timer += Time.deltaTime;
+    }
     void WonVoid()
     {
         WinPanel.gameObject.SetActive(true);
 
         float bestTime = PlayerPrefs.GetFloat("best");
 
-        if (bestTime > Time.time || bestTime == 0)
+        if (bestTime > Timer || bestTime == 0)
         {
-            bestTime = Time.time;
+            bestTime = Timer;
         }
 
-        StatsText.text = "Time: " + Time.time.ToString("F2") + " s\n" + "Best: " + bestTime.ToString("F2") + " s";
+        StatsText.text = "Time: " + Timer.ToString("F2") + " s\n" + "Best: " + bestTime.ToString("F2") + " s";
 
-        if (PlayerPrefs.GetFloat("best") > Time.time || PlayerPrefs.GetFloat("best") == 0)
+        if (PlayerPrefs.GetFloat("best") > Timer || PlayerPrefs.GetFloat("best") == 0)
         {
-            PlayerPrefs.SetFloat("best", Time.time);
+            PlayerPrefs.SetFloat("best", Timer);
             PlayerPrefs.Save();
         }
     }

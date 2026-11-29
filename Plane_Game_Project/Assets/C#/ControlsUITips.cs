@@ -17,6 +17,7 @@ public class ControlsUITips : MonoBehaviour
     {   
         plane = FindObjectOfType<PlaneMovement>();
         planeRb = plane.GetComponent<Rigidbody>();
+        checkpointsManager = FindObjectOfType<CheckpointsManager>();
     } 
     void UpdateThrottleSlider()
     {
@@ -35,13 +36,13 @@ public class ControlsUITips : MonoBehaviour
         TipsUI[4].SetActive(Input.GetKey(KeyCode.A));
         TipsUI[5].SetActive(Input.GetKey(KeyCode.D));
     }
-
+    private CheckpointsManager checkpointsManager;
     void UpdateHUD()
     {
         float speedKmh = planeRb.linearVelocity.magnitude * 3.6f;
 
-        int minutes = Mathf.FloorToInt(Time.time / 60f);
-        int seconds = Mathf.FloorToInt(Time.time % 60f);
+        int minutes = Mathf.FloorToInt(checkpointsManager.Timer / 60f);
+        int seconds = Mathf.FloorToInt(checkpointsManager.Timer % 60f);
 
         HUDText.text = "Speed: " + (int)speedKmh + " km/h\n" + "Time: " + minutes.ToString("00") + ":" + seconds.ToString("00");
     }
